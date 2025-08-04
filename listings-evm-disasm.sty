@@ -1,0 +1,87 @@
+% EVM Disassembled Code highlighting for LaTeX listings
+% Based on listings-solidity.sty structure
+% For highlighting EVM bytecode disassembly
+
+\RequirePackage{listings}
+
+\lstdefinelanguage{EVMDisasm}{
+	% EVM opcodes - arithmetic operations
+	keywords=[1]{ADD, MUL, SUB, DIV, SDIV, MOD, SMOD, ADDMOD, MULMOD, EXP, SIGNEXTEND},
+	keywordstyle=[1]\color{blue}\bfseries,
+	
+	% EVM opcodes - comparison and bitwise operations  
+	keywords=[2]{LT, GT, SLT, SGT, EQ, ISZERO, AND, OR, XOR, NOT, BYTE, SHL, SHR, SAR},
+	keywordstyle=[2]\color{teal}\bfseries,
+	
+	% EVM opcodes - SHA3 and environment info
+	keywords=[3]{SHA3, ADDRESS, BALANCE, ORIGIN, CALLER, CALLVALUE, CALLDATALOAD, CALLDATASIZE, CALLDATACOPY, CODESIZE, CODECOPY, GASPRICE, EXTCODESIZE, EXTCODECOPY, RETURNDATASIZE, RETURNDATACOPY, EXTCODEHASH},
+	keywordstyle=[3]\color{violet}\bfseries,
+	
+	% EVM opcodes - block info
+	keywords=[4]{BLOCKHASH, COINBASE, TIMESTAMP, NUMBER, DIFFICULTY, GASLIMIT, CHAINID, SELFBALANCE, BASEFEE},
+	keywordstyle=[4]\color{orange}\bfseries,
+	
+	% EVM opcodes - stack, memory, storage operations
+	keywords=[5]{POP, MLOAD, MSTORE, MSTORE8, SLOAD, SSTORE, JUMP, JUMPI, PC, MSIZE, GAS, JUMPDEST},
+	keywordstyle=[5]\color{red}\bfseries,
+	
+	% EVM opcodes - push operations
+	keywords=[6]{PUSH1, PUSH2, PUSH3, PUSH4, PUSH5, PUSH6, PUSH7, PUSH8, PUSH9, PUSH10, PUSH11, PUSH12, PUSH13, PUSH14, PUSH15, PUSH16, PUSH17, PUSH18, PUSH19, PUSH20, PUSH21, PUSH22, PUSH23, PUSH24, PUSH25, PUSH26, PUSH27, PUSH28, PUSH29, PUSH30, PUSH31, PUSH32},
+	keywordstyle=[6]\color{magenta}\bfseries,
+	
+	% EVM opcodes - dup and swap operations
+	keywords=[7]{DUP1, DUP2, DUP3, DUP4, DUP5, DUP6, DUP7, DUP8, DUP9, DUP10, DUP11, DUP12, DUP13, DUP14, DUP15, DUP16, SWAP1, SWAP2, SWAP3, SWAP4, SWAP5, SWAP6, SWAP7, SWAP8, SWAP9, SWAP10, SWAP11, SWAP12, SWAP13, SWAP14, SWAP15, SWAP16},
+	keywordstyle=[7]\color{cyan}\bfseries,
+	
+	% EVM opcodes - logging operations
+	keywords=[8]{LOG0, LOG1, LOG2, LOG3, LOG4},
+	keywordstyle=[8]\color{brown}\bfseries,
+	
+	% EVM opcodes - system operations
+	keywords=[9]{CREATE, CALL, CALLCODE, RETURN, DELEGATECALL, CREATE2, STATICCALL, REVERT, INVALID, SELFDESTRUCT},
+	keywordstyle=[9]\color{purple}\bfseries,
+	
+	% Special formatting for addresses (0x followed by hex digits and colon)
+	% This will highlight the address part like "0x3f:"
+	moredelim=[s][\color{gray}\ttfamily]{0x}{:},
+	
+	% Hex values (0x followed by hex digits but not ending with colon)
+	% This matches operands like "0x76", "0x6d4ce63c"
+	moredelim=[s][\color{olive}\ttfamily]{0x}{\ },
+	moredelim=[s][\color{olive}\ttfamily]{0x}{\n},
+	moredelim=[s][\color{olive}\ttfamily]{0x}{\t},
+	moredelim=[s][\color{olive}\ttfamily]{0x}{\r},
+	
+	identifierstyle=\color{black},
+	sensitive=true,
+	comment=[l]{//},
+	morecomment=[s]{/*}{*/},
+	commentstyle=\color{green}\ttfamily\itshape,
+	
+	% Basic string handling
+	stringstyle=\color{red}\ttfamily,
+	morestring=[b]',
+	morestring=[b]",
+	
+	% Formatting options
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=4,
+	showstringspaces=false,
+	numbers=none,
+	frame=none
+}
+
+% Convenience command to use EVM Disassembled language
+\lstnewenvironment{evmdisasm}[1][]
+{
+	\lstset{
+		language=EVMDisasm,
+		#1
+	}
+}{}
+
+% Inline EVM Disassembled code command
+\newcommand{\evmdisasminline}[1]{\lstinline[language=EVMDisasm]{#1}}
+
